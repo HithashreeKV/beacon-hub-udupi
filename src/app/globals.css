@@ -1,15 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --primary: #006aeb;
+  --primary-light: #e8f2ff;
+  --primary-dark: #0052b3;
+  --background: #f0f4f3;
   --foreground: #171717;
 }
 
 @theme inline {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'DM Sans', 'Noto Sans Kannada', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +25,20 @@
   }
 }
 
-body {
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'DM Sans', 'Noto Sans Kannada', sans-serif;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow: auto;
 }
+
+#__next {
+  min-height: 100vh;
+  overflow: auto;
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
